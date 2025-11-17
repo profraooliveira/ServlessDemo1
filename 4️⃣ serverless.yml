@@ -1,0 +1,36 @@
+service: student-api-lambda
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: dotnet6
+  stage: ${opt:stage, 'dev'}
+  region: us-east-1
+  environment:
+    DATABASE_PATH: ${env:DATABASE_PATH, './data/students.db'}
+
+plugins:
+  - serverless-offline
+
+custom:
+  serverless-offline:
+    httpPort: 3000
+    lambdaPort: 3001
+    host: 0.0.0.0
+    noPrependStageInUrl: true
+
+functions:
+  api:
+    handler: StudentApi::StudentApi.LambdaEntryPoint::FunctionHandlerAsync
+    package:
+      artifact: src/StudentApi/bin/Release/net6.0/StudentApi.zip
+    events:
+      - http:
+          path: /{proxy+}
+          method: ANY
+          cors: true
+      - http:
+          path: /
+          method: ANY
+          cors: true

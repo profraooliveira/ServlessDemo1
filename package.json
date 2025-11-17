@@ -1,0 +1,15 @@
+{
+  "name": "lambda-csharp-sqlite-demo",
+  "version": "1.0.0",
+  "description": "Demo de AWS Lambda com C# e SQLite",
+  "scripts": {
+    "start": "serverless offline start",
+    "dev": "make dev",
+    "build": "make build",
+    "test": "make test"
+  },
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-offline": "^13.3.0"
+  }
+}

@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DATABASE_PATH=/workspace/data/students.db
+    volumes:
+      - .:/workspace:cached
+      - /workspace/node_modules
+      - /workspace/src/StudentApi/bin
+      - /workspace/src/StudentApi/obj
+      - ./data:/workspace/data
+    command: /bin/bash -c "make dev"
